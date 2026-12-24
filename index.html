@@ -1,160 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Patty — Double Patty, Double Puas</title>
-<meta name="description" content="Burger UMKM di Kledokan. Patty homemade yang juicy, dibuat segar setiap ada pesanan.">
-<link rel="icon" href="assets/logo.webp">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Patty — Double Patty, Double Puas</title>
+    <meta
+      name="description"
+      content="Burger UMKM di Kledokan. Patty homemade yang juicy, dibuat segar setiap ada pesanan."
+    />
+    <link rel="icon" href="assets/logo.webp" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" aria-label="Happy Patty — Home"
+          ><img class="logo" src="assets/logo.webp" alt="Logo Happy Patty"
+        /></a>
+        <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="lokasi.html">Our Location</a>
+        </nav>
+        <a class="btn-shopall" href="lokasi.html">Shop All</a>
+      </div>
+    </header>
 
-<header class="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" aria-label="Happy Patty — Home"><img class="logo" src="assets/logo.webp" alt="Logo Happy Patty"></a>
-    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="lokasi.html">Our Location</a>
-    </nav>
-    <a class="btn-shopall" href="lokasi.html">Shop All</a>
-  </div>
-</header>
-
-<main>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <p class="hero-eyebrow">BURGER UMKM • KLEDOKAN</p>
-        <h1>Double Patty,<br><span class="yellow">Double Puas.</span></h1>
-        <p class="hero-desc">Patty homemade yang juicy, keju cheddar, selada segar, dan saus khas Happy Patty dalam toasted bun. Dibuat segar setiap ada pesanan.</p>
-        <div class="hero-buttons">
-          <a class="btn-hero-yellow" href="menu.html">Pesan Sekarang</a>
-          <a class="btn-hero-outline" href="menu.html">Lihat Menu</a>
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div>
+            <p class="hero-eyebrow">BURGER UMKM • KLEDOKAN</p>
+            <h1>Double Patty,<br /><span class="yellow">Double Puas.</span></h1>
+            <p class="hero-desc">
+              Patty homemade yang juicy, keju cheddar, selada segar, dan saus
+              khas Happy Patty dalam toasted bun. Dibuat segar setiap ada
+              pesanan.
+            </p>
+            <div class="hero-buttons">
+              <a class="btn-hero-yellow" href="menu.html">Pesan Sekarang</a>
+              <a class="btn-hero-outline" href="menu.html">Lihat Menu</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="num">Rp15K</div>
+                <div class="label">menu mulai dari</div>
+              </div>
+              <div>
+                <div class="num">6 Menu</div>
+                <div class="label">burger, roti &amp; minuman</div>
+              </div>
+              <div>
+                <div class="num">Fresh</div>
+                <div class="label">dibuat saat dipesan</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-ellipse"></div>
+            <img
+              class="hero-burger"
+              src="assets/classic.webp"
+              alt="Double Kill Classic"
+            />
+            <div class="hero-badge">
+              <div class="name">Double Kill Classic</div>
+              <div class="price">Rp38.000 • Terlaris</div>
+            </div>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div><div class="num">Rp15K</div><div class="label">menu mulai dari</div></div>
-          <div><div class="num">6 Menu</div><div class="label">burger, roti &amp; minuman</div></div>
-          <div><div class="num">Fresh</div><div class="label">dibuat saat dipesan</div></div>
+      </section>
+
+      <!-- Rekomendasi: 3 menu berbeda -->
+      <section class="section container">
+        <h2 class="section-title">OUR RECOMENDATION</h2>
+        <div class="card-grid">
+          <article class="menu-card">
+            <a
+              class="photo"
+              href="detail.html?id=double-kill-classic"
+              aria-label="Lihat detail Double Kill Classic"
+            >
+              <img
+                class="contain"
+                src="assets/classic.webp"
+                alt="Double Kill Classic"
+                loading="lazy"
+              />
+              <span class="badge">TERLARIS</span>
+            </a>
+            <h3>Double Kill Classic</h3>
+            <p class="desc">
+              Dua patty sapi homemade, cheddar, selada segar, dan saus khas.
+            </p>
+            <div class="row">
+              <span class="price">Rp38.000</span
+              ><button class="btn-pesan" data-detail="double-kill-classic">
+                + Pesan
+              </button>
+            </div>
+          </article>
+          <article class="menu-card">
+            <a
+              class="photo"
+              href="detail.html?id=classic-rasher"
+              aria-label="Lihat detail Classic Rasher"
+            >
+              <img
+                class="contain"
+                src="assets/rasher.webp"
+                alt="Classic Rasher"
+                loading="lazy"
+              />
+              <span class="badge">GARLIC BREAD</span>
+            </a>
+            <h3>Classic Rasher</h3>
+            <p class="desc">
+              Garlic bread lembut dengan lelehan keju dan topping rasher gurih.
+            </p>
+            <div class="row">
+              <span class="price">Rp25.000</span
+              ><button class="btn-pesan" data-detail="classic-rasher">
+                + Pesan
+              </button>
+            </div>
+          </article>
+          <article class="menu-card">
+            <a
+              class="photo"
+              href="detail.html?id=cheese-cream"
+              aria-label="Lihat detail Cheese Cream"
+            >
+              <img
+                class="cover"
+                src="assets/cheese.jpg"
+                alt="Cheese Cream"
+                loading="lazy"
+              />
+              <span class="badge">GARLIC BREAD</span>
+            </a>
+            <h3>Cheese Cream</h3>
+            <p class="desc">
+              Garlic bread lembut dengan isian cream cheese yang gurih dan
+              creamy.
+            </p>
+            <div class="row">
+              <span class="price">Rp20.000</span
+              ><button class="btn-pesan" data-detail="cheese-cream">
+                + Pesan
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why choose us -->
+      <section class="section container" id="why">
+        <h2 class="section-title">WHY CHOSE US?</h2>
+        <p class="why-subtitle">
+          Sederhana, segar, dan ramah di kantong mahasiswa.
+        </p>
+        <div class="why-grid">
+          <article class="why-card">
+            <img src="assets/icon-fresh.png" alt="" loading="lazy" />
+            <h3>Bahan Fresh</h3>
+            <p>Disiapkan segar setiap hari.</p>
+          </article>
+          <article class="why-card">
+            <img src="assets/icon-price.png" alt="" loading="lazy" />
+            <h3>Harga Terjangkau</h3>
+            <p>Menu mulai Rp15.000.</p>
+          </article>
+          <article class="why-card">
+            <img src="assets/icon-fast.png" alt="" loading="lazy" />
+            <h3>Cepat &amp; Fresh</h3>
+            <p>Dibuat saat kamu pesan.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="container">
+        <div class="cta">
+          <div class="cta-logo">
+            <img src="assets/logo.webp" alt="Logo Happy Patty" loading="lazy" />
+          </div>
+          <div>
+            <h2>
+              LAPER? JANGAN CUMA<br /><span class="yellow">DIKEPOIN</span>
+            </h2>
+            <p>
+              Pesan lewat WhatsApp, atau intip menu dan promo di Instagram dan
+              TikTok.
+            </p>
+            <a class="btn-yellow" href="lokasi.html">Pesan disnini</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <!-- wave persis path vector di Figma -->
+      <svg
+        class="footer-wave"
+        viewBox="0 0 1401 134"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="#5F0E00"
+          d="M1401 134 L0 134 L0 0 C0 0 1.48 18.07 192.19 63.24 C382.90 108.40 415.42 13.54 560.79 9.03 C720.77 4.07 808.79 45.73 968.82 48.18 C1137.97 50.77 1401 18.07 1401 18.07 L1401 134 Z"
+        />
+      </svg>
+      <div class="footer-body">
+        <div class="container footer-inner">
+          <div>
+            <div class="footer-brand">HAPPY PATTY</div>
+            <p class="tagline">Burger UMKM, dibuat segar setiap ada pesanan.</p>
+            <p class="address">
+              Jl. Kledokan III No. C-32, Ngentak, Caturtunggal
+            </p>
+            <p class="copy">© 2026 Happy Patty</p>
+          </div>
+          <nav class="footer-col">
+            <h4>Menu</h4>
+            <a href="menu.html?kategori=burgers">Burgers</a>
+            <a href="menu.html?kategori=garlic">Garlic Bread &amp; Lainnya</a>
+            <a href="menu.html?kategori=minuman">Minuman</a>
+          </nav>
+          <nav class="footer-col">
+            <h4>Tentang</h4>
+            <a href="index.html#why">Cerita Kami</a>
+            <a href="lokasi.html">Outlet</a>
+            <a href="#" data-placeholder="FAQ">FAQ</a>
+          </nav>
+          <nav class="footer-col">
+            <h4>Hubungi Kami</h4>
+            <a href="#" data-placeholder="WhatsApp">WhatsApp</a>
+            <a href="#" data-placeholder="Instagram">Instagram</a>
+            <a href="#" data-placeholder="TikTok">TikTok</a>
+          </nav>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-ellipse"></div>
-        <img class="hero-burger" src="assets/classic.webp" alt="Double Kill Classic">
-        <div class="hero-badge">
-          <div class="name">Double Kill Classic</div>
-          <div class="price">Rp38.000 • Terlaris</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Rekomendasi: 3 card persis seperti wireframe -->
-  <section class="section container">
-    <h2 class="section-title">OUR RECOMENDATION</h2>
-    <div class="card-grid">
-      <article class="menu-card">
-        <a class="photo" href="detail.html?id=classic-rasher" aria-label="Lihat detail Classic Rasher">
-          <img class="contain" src="assets/rasher.webp" alt="Classic Rasher" loading="lazy">
-          <span class="badge">GARLIC BREAD</span>
-        </a>
-        <h3>Classic Rasher</h3>
-        <p class="desc">Garlic bread lembut dengan lelehan keju dan topping rasher gurih.</p>
-        <div class="row"><span class="price">Rp25.000</span><button class="btn-pesan" data-detail="classic-rasher">+ Pesan</button></div>
-      </article>
-      <article class="menu-card">
-        <a class="photo" href="detail.html?id=classic-rasher" aria-label="Lihat detail Classic Rasher">
-          <img class="contain" src="assets/rasher.webp" alt="Classic Rasher" loading="lazy">
-          <span class="badge">GARLIC BREAD</span>
-        </a>
-        <h3>Classic Rasher</h3>
-        <p class="desc">Garlic bread lembut dengan lelehan keju dan topping rasher gurih.</p>
-        <div class="row"><span class="price">Rp25.000</span><button class="btn-pesan" data-detail="classic-rasher">+ Pesan</button></div>
-      </article>
-      <article class="menu-card">
-        <a class="photo" href="detail.html?id=classic-rasher" aria-label="Lihat detail Classic Rasher">
-          <img class="contain" src="assets/rasher.webp" alt="Classic Rasher" loading="lazy">
-          <span class="badge">GARLIC BREAD</span>
-        </a>
-        <h3>Classic Rasher</h3>
-        <p class="desc">Garlic bread lembut dengan lelehan keju dan topping rasher gurih.</p>
-        <div class="row"><span class="price">Rp25.000</span><button class="btn-pesan" data-detail="classic-rasher">+ Pesan</button></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Why choose us -->
-  <section class="section container" id="why">
-    <h2 class="section-title">WHY CHOSE US?</h2>
-    <p class="why-subtitle">Sederhana, segar, dan ramah di kantong mahasiswa.</p>
-    <div class="why-grid">
-      <article class="why-card">
-        <img src="assets/icon-fresh.png" alt="" loading="lazy">
-        <h3>Bahan Fresh</h3>
-        <p>Disiapkan segar setiap hari.</p>
-      </article>
-      <article class="why-card">
-        <img src="assets/icon-price.png" alt="" loading="lazy">
-        <h3>Harga Terjangkau</h3>
-        <p>Menu mulai Rp15.000.</p>
-      </article>
-      <article class="why-card">
-        <img src="assets/icon-fast.png" alt="" loading="lazy">
-        <h3>Cepat &amp; Fresh</h3>
-        <p>Dibuat saat kamu pesan.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="container">
-    <div class="cta">
-      <div class="cta-logo"><img src="assets/logo.webp" alt="Logo Happy Patty" loading="lazy"></div>
-      <div>
-        <h2>LAPER? JANGAN CUMA<br><span class="yellow">DIKEPOIN</span></h2>
-        <p>Pesan lewat WhatsApp, atau intip menu dan promo di Instagram dan TikTok.</p>
-        <a class="btn-yellow" href="lokasi.html">Pesan disnini</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <!-- wave persis path vector di Figma -->
-  <svg class="footer-wave" viewBox="0 0 1401 134" preserveAspectRatio="none" aria-hidden="true"><path fill="#5F0E00" d="M1401 134 L0 134 L0 0 C0 0 1.48 18.07 192.19 63.24 C382.90 108.40 415.42 13.54 560.79 9.03 C720.77 4.07 808.79 45.73 968.82 48.18 C1137.97 50.77 1401 18.07 1401 18.07 L1401 134 Z"/></svg>
-  <div class="footer-body">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-brand">HAPPY PATTY</div>
-        <p class="tagline">Burger UMKM, dibuat segar setiap ada pesanan.</p>
-        <p class="address">Jl. Kledokan III No. C-32, Ngentak, Caturtunggal</p>
-        <p class="copy">© 2026 Happy Patty</p>
-      </div>
-      <nav class="footer-col">
-        <h4>Menu</h4>
-        <a href="menu.html?kategori=burgers">Burgers</a>
-        <a href="menu.html?kategori=garlic">Garlic Bread &amp; Lainnya</a>
-        <a href="menu.html?kategori=minuman">Minuman</a>
-      </nav>
-      <nav class="footer-col">
-        <h4>Tentang</h4>
-        <a href="index.html#why">Cerita Kami</a>
-        <a href="lokasi.html">Outlet</a>
-        <a href="#" data-placeholder="FAQ">FAQ</a>
-      </nav>
-      <nav class="footer-col">
-        <h4>Hubungi Kami</h4>
-        <a href="#" data-placeholder="WhatsApp">WhatsApp</a>
-        <a href="#" data-placeholder="Instagram">Instagram</a>
-        <a href="#" data-placeholder="TikTok">TikTok</a>
-      </nav>
-    </div>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

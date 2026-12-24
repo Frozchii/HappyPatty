@@ -100,20 +100,6 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-/* ---------- Keranjang (localStorage) ---------- */
-const CART_KEY = "happyPattyCart";
-function getCart() {
-  try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; }
-  catch { return {}; }
-}
-function addToCart(productId, qty = 1) {
-  const cart = getCart();
-  cart[productId] = (cart[productId] || 0) + qty;
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  const product = byId(productId);
-  showToast(`${product.name} ×${qty} ditambahkan — total ${rupiah(product.price * qty)}`);
-}
-
 /* ---------- Navbar mobile ---------- */
 function initNav() {
   const toggle = document.querySelector(".nav-toggle");
@@ -244,11 +230,8 @@ function initDetailPage() {
   setQty(1);
   document.getElementById("qty-minus").addEventListener("click", () => setQty(qty - 1));
   document.getElementById("qty-plus").addEventListener("click", () => setQty(qty + 1));
-  // Pesan Sekarang: simpan ke keranjang, lalu arahkan ke Our Location (Find Us)
-  orderBtn.addEventListener("click", () => {
-    addToCart(product.id, qty);
-    location.href = "lokasi.html";
-  });
+  // Pesan Sekarang: langsung arahkan ke Our Location (Find Us)
+  orderBtn.addEventListener("click", () => { location.href = "lokasi.html"; });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
