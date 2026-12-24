@@ -204,19 +204,10 @@ function initDetailPage() {
   document.getElementById("chip-row").innerHTML =
     product.chips.map((chip) => `<span class="chip">${chip}</span>`).join("");
 
-  // galeri: foto utama + thumbnail Classic / Fiber / Rasher seperti wireframe
+  // galeri: foto utama 
   const mainImg = document.getElementById("gallery-main-img");
   mainImg.src = product.img;
   mainImg.alt = product.name;
-  document.querySelectorAll(".gallery-thumbs button").forEach((thumb) => {
-    thumb.addEventListener("click", () => {
-      document.querySelectorAll(".gallery-thumbs button")
-        .forEach((t) => t.classList.remove("active"));
-      thumb.classList.add("active");
-      mainImg.src = thumb.dataset.img;
-      mainImg.alt = thumb.dataset.alt;
-    });
-  });
 
   // jumlah pesanan
   let qty = 1;
