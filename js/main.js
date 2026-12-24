@@ -7,8 +7,15 @@ const PRODUCTS = [
     badge: "TERLARIS",
     category: "burgers",
     desc: "Dua patty sapi homemade, cheddar, selada segar, dan saus khas.",
-    longDesc: "Dua patty daging sapi homemade yang juicy, dipadukan dengan keju cheddar, selada segar, bawang bombay, dan saus khas Happy Patty. Disajikan dalam toasted bun yang lembut dan gurih. Dua kali lebih nikmat, dua kali lebih puas!",
-    chips: ["Patty Sapi", "Cheddar", "Selada Segar", "Bawang Bombay", "Saus Khas"],
+    longDesc:
+      "Dua patty daging sapi homemade yang juicy, dipadukan dengan keju cheddar, selada segar, bawang bombay, dan saus khas Happy Patty. Disajikan dalam toasted bun yang lembut dan gurih. Dua kali lebih nikmat, dua kali lebih puas!",
+    chips: [
+      "Patty Sapi",
+      "Cheddar",
+      "Selada Segar",
+      "Bawang Bombay",
+      "Saus Khas",
+    ],
     price: 38000,
     img: "assets/classic.webp",
     fit: "contain",
@@ -20,7 +27,8 @@ const PRODUCTS = [
     badge: "DOUBLE PATTY",
     category: "burgers",
     desc: "Dua patty juicy dalam fiber bun dengan bawang crispy dan saus spesial.",
-    longDesc: "Dua patty juicy dalam fiber bun dengan bawang crispy dan saus spesial.",
+    longDesc:
+      "Dua patty juicy dalam fiber bun dengan bawang crispy dan saus spesial.",
     chips: ["Patty Sapi", "Fiber Bun", "Bawang Crispy", "Saus Spesial"],
     price: 41000,
     img: "assets/fiber.webp",
@@ -33,7 +41,8 @@ const PRODUCTS = [
     badge: "GARLIC BREAD",
     category: "garlic",
     desc: "Garlic bread lembut dengan isian cream cheese yang gurih dan creamy.",
-    longDesc: "Garlic bread lembut dengan isian cream cheese yang gurih dan creamy.",
+    longDesc:
+      "Garlic bread lembut dengan isian cream cheese yang gurih dan creamy.",
     chips: ["Garlic Bread", "Cream Cheese"],
     price: 20000,
     img: "assets/cheese.jpg",
@@ -46,7 +55,8 @@ const PRODUCTS = [
     badge: "GARLIC BREAD",
     category: "garlic",
     desc: "Garlic bread lembut dengan lelehan keju dan topping rasher gurih.",
-    longDesc: "Garlic bread lembut dengan lelehan keju dan topping rasher gurih.",
+    longDesc:
+      "Garlic bread lembut dengan lelehan keju dan topping rasher gurih.",
     chips: ["Garlic Bread", "Keju Leleh", "Rasher"],
     price: 25000,
     img: "assets/rasher.webp",
@@ -59,7 +69,8 @@ const PRODUCTS = [
     badge: "MINUMAN",
     category: "minuman",
     desc: "Matcha creamy dengan susu segar, manisnya pas buat teman burger.",
-    longDesc: "Matcha creamy dengan susu segar, manisnya pas buat teman burger.",
+    longDesc:
+      "Matcha creamy dengan susu segar, manisnya pas buat teman burger.",
     chips: ["Matcha", "Susu Segar"],
     price: 15000,
     img: "assets/matcha.jpg",
@@ -72,7 +83,8 @@ const PRODUCTS = [
     badge: "MINUMAN",
     category: "minuman",
     desc: "Butterscotch creamy yang manis-gurih, pas banget buat teman burger.",
-    longDesc: "Butterscotch creamy yang manis-gurih, pas banget buat teman burger.",
+    longDesc:
+      "Butterscotch creamy yang manis-gurih, pas banget buat teman burger.",
     chips: ["Butterscotch", "Susu Segar"],
     price: 15000,
     img: "assets/coffee.jpg",
@@ -124,7 +136,9 @@ function initPlaceholderLinks() {
   document.querySelectorAll("[data-placeholder]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      showToast(`Link ${link.dataset.placeholder} belum diisi — ganti href-nya di file HTML.`);
+      showToast(
+        `Link ${link.dataset.placeholder} belum diisi — ganti href-nya di file HTML.`,
+      );
     });
   });
 }
@@ -156,16 +170,19 @@ function initMenuPage() {
   const empty = document.getElementById("empty-state");
 
   // kategori awal bisa datang dari link footer: menu.html?kategori=burgers
-  let activeCategory = new URLSearchParams(location.search).get("kategori") || "semua";
+  let activeCategory =
+    new URLSearchParams(location.search).get("kategori") || "semua";
   if (![...pills].some((pill) => pill.dataset.category === activeCategory)) {
     activeCategory = "semua";
   }
 
   function render() {
     const keyword = searchInput.value.trim().toLowerCase();
-    let list = PRODUCTS.filter((p) =>
-      (activeCategory === "semua" || p.category === activeCategory) &&
-      (p.name.toLowerCase().includes(keyword) || p.desc.toLowerCase().includes(keyword))
+    let list = PRODUCTS.filter(
+      (p) =>
+        (activeCategory === "semua" || p.category === activeCategory) &&
+        (p.name.toLowerCase().includes(keyword) ||
+          p.desc.toLowerCase().includes(keyword)),
     );
     const sort = sortSelect.value;
     if (sort === "terpopuler") list.sort((a, b) => a.popularity - b.popularity);
@@ -176,13 +193,18 @@ function initMenuPage() {
     grid.innerHTML = list.map(productCard).join("");
     empty.classList.toggle("show", list.length === 0);
     pills.forEach((pill) =>
-      pill.classList.toggle("active", pill.dataset.category === activeCategory));
+      pill.classList.toggle("active", pill.dataset.category === activeCategory),
+    );
   }
 
   searchInput.addEventListener("input", render);
   sortSelect.addEventListener("change", render);
   pills.forEach((pill) =>
-    pill.addEventListener("click", () => { activeCategory = pill.dataset.category; render(); }));
+    pill.addEventListener("click", () => {
+      activeCategory = pill.dataset.category;
+      render();
+    }),
+  );
   render();
 }
 
@@ -190,10 +212,15 @@ function initMenuPage() {
 function initDetailPage() {
   const title = document.getElementById("detail-name");
   if (!title) return;
-  const product = byId(new URLSearchParams(location.search).get("id")) || PRODUCTS[0];
+  const product =
+    byId(new URLSearchParams(location.search).get("id")) || PRODUCTS[0];
 
   document.title = `${product.name} — Happy Patty`;
-  const categoryLabel = { burgers: "BURGERS", garlic: "GARLIC BREAD & LAINNYA", minuman: "MINUMAN" };
+  const categoryLabel = {
+    burgers: "BURGERS",
+    garlic: "GARLIC BREAD & LAINNYA",
+    minuman: "MINUMAN",
+  };
   document.getElementById("detail-badge").textContent =
     product.badge === categoryLabel[product.category]
       ? product.badge
@@ -201,10 +228,11 @@ function initDetailPage() {
   title.textContent = product.name;
   document.getElementById("detail-price").textContent = rupiah(product.price);
   document.getElementById("detail-desc").textContent = product.longDesc;
-  document.getElementById("chip-row").innerHTML =
-    product.chips.map((chip) => `<span class="chip">${chip}</span>`).join("");
+  document.getElementById("chip-row").innerHTML = product.chips
+    .map((chip) => `<span class="chip">${chip}</span>`)
+    .join("");
 
-  // galeri: foto utama 
+  // galeri: foto utama
   const mainImg = document.getElementById("gallery-main-img");
   mainImg.src = product.img;
   mainImg.alt = product.name;
@@ -219,10 +247,16 @@ function initDetailPage() {
     orderBtn.textContent = `Pesan Sekarang - ${(product.price * qty).toLocaleString("id-ID")}`;
   };
   setQty(1);
-  document.getElementById("qty-minus").addEventListener("click", () => setQty(qty - 1));
-  document.getElementById("qty-plus").addEventListener("click", () => setQty(qty + 1));
+  document
+    .getElementById("qty-minus")
+    .addEventListener("click", () => setQty(qty - 1));
+  document
+    .getElementById("qty-plus")
+    .addEventListener("click", () => setQty(qty + 1));
   // Pesan Sekarang: langsung arahkan ke Our Location (Find Us)
-  orderBtn.addEventListener("click", () => { location.href = "lokasi.html"; });
+  orderBtn.addEventListener("click", () => {
+    location.href = "lokasi.html";
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
